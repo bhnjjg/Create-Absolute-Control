@@ -17,7 +17,6 @@ public interface SignalGetterMixin {
         if ((Object) this instanceof ServerLevel level) {
             TerminalData data = TerminalData.get(level);
             if (TerminalData.isSignalActive && data.boundTerminals.containsKey(pos)) {
-                System.out.println("[AC-DEBUG] SignalGetter hit for bound pos " + pos);
                 cir.setReturnValue(15);
             }
         }
