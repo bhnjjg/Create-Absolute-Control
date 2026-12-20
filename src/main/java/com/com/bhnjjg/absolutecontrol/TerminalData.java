@@ -12,9 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TerminalData extends SavedData {
-    // 👇 全局状态位，写在最显眼的地方，确保能认出来 👇
     public static boolean isSignalActive = false;
-
     public final Map<BlockPos, CompoundTag> boundTerminals = new HashMap<>();
 
     public static TerminalData get(ServerLevel level) {
