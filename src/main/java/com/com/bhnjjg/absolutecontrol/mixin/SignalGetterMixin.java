@@ -1,4 +1,4 @@
-package package com.bhnjjg.absolutecontrol.mixin;
+package com.bhnjjg.absolutecontrol.mixin;
 
 import com.bhnjjg.absolutecontrol.TerminalData;
 import net.minecraft.core.BlockPos;
