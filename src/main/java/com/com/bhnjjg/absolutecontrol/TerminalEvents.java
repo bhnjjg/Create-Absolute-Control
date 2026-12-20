@@ -23,11 +23,6 @@ public class TerminalEvents {
         var pos = event.getPos();
         ItemStack heldItem = event.getItemStack();
 
-        if (!level.isClientSide) {
-            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(heldItem.getItem());
-            player.sendSystemMessage(Component.literal("§e[AC-DEBUG] 左键触发! shift=" + player.isShiftKeyDown() + " item=" + itemId + " pos=" + pos));
-        }
-
         if (player.isShiftKeyDown() && !level.isClientSide && level instanceof ServerLevel serverLevel) {
             ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(heldItem.getItem());
             if (itemId.toString().equals("create:wrench")) {
