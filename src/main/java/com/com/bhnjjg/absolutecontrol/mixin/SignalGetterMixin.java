@@ -1,4 +1,4 @@
-package com.bhnjjg.absolutecontrol.mixin;
+package package com.bhnjjg.absolutecontrol.mixin;
 
 import com.bhnjjg.absolutecontrol.TerminalData;
 import net.minecraft.core.BlockPos;
@@ -11,11 +11,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(SignalGetter.class)
 public interface SignalGetterMixin {
+
     @Inject(method = "getBestNeighborSignal", at = @At("HEAD"), cancellable = true)
     default void absolute_control$getBestNeighborSignal(BlockPos pos, CallbackInfoReturnable<Integer> cir) {
-        if ((Object)this instanceof ServerLevel level) {
+        if ((Object) this instanceof ServerLevel level) {
             TerminalData data = TerminalData.get(level);
             if (TerminalData.isSignalActive && data.boundTerminals.containsKey(pos)) {
+                System.out.println("[AC-DEBUG] SignalGetter hit for bound pos " + pos);
                 cir.setReturnValue(15);
             }
         }
