@@ -1,42 +1,28 @@
-package com.bhnjjg.absolutecontrol;
+@SubscribeEvent
+public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
+    var player = event.getEntity();
+    var level = event.getLevel();
+    var pos = event.getPos();
+    ItemStack heldItem = event.getItemStack();
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+    // 👇 用聊天框输出，保证能看到 👇
+    if (!level.isClientSide) {
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(heldItem.getItem());
+        player.sendSystemMessage(Component.literal("§e[AC-DEBUG] 左键触发! shift=" + player.isShiftKeyDown() + " item=" + itemId + " pos=" + pos));
+    }
 
-@EventBusSubscriber(modid = AbsoluteControl.MODID)
-public class TerminalEvents {
-
-    // 只保留扳手拆除逻辑
-    @SubscribeEvent
-    public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
-        var player = event.getEntity();
-        var level = event.getLevel();
-        var pos = event.getPos();
-        ItemStack heldItem = event.getItemStack();
-
-        if (player.isShiftKeyDown() && !level.isClientSide && level instanceof ServerLevel serverLevel) {
-            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(heldItem.getItem());
-            if (itemId.toString().equals("create:wrench")) {
-                TerminalData data = TerminalData.get(serverLevel);
-                if (data.boundTerminals.containsKey(pos)) {
-                    CompoundTag config = data.boundTerminals.remove(pos);
-                    data.setDirty();
-                    ItemStack returnedTerminal = new ItemStack(AbsoluteControl.WIRELESS_TERMINAL.get());
-                    returnedTerminal.set(DataComponents.CUSTOM_DATA, CustomData.of(config));
-                    if (!player.getInventory().add(returnedTerminal)) player.drop(returnedTerminal, false);
-                    player.sendSystemMessage(Component.literal("§a[绝对控制] 已拆除终端，并返还！"));
-                    event.setCanceled(true);
-                }
+    if (player.isShiftKeyDown() && !level.isClientSide && level instanceof ServerLevel serverLevel) {
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(heldItem.getItem());
+        if (itemId.toString().equals("create:wrench")) {
+            TerminalData data = TerminalData.get(serverLevel);
+            if (data.boundTerminals.containsKey(pos)) {
+                CompoundTag config = data.boundTerminals.remove(pos);
+                data.setDirty();
+                ItemStack returnedTerminal = new ItemStack(AbsoluteControl.WIRELESS_TERMINAL.get());
+                returnedTerminal.set(DataComponents.CUSTOM_DATA, CustomData.of(config));
+                if (!player.getInventory().add(returnedTerminal)) player.drop(returnedTerminal, false);
+                player.sendSystemMessage(Component.literal("§a[绝对控制] 已拆除终端，并返还！"));
+                event.setCanceled(true);
             }
         }
     }
