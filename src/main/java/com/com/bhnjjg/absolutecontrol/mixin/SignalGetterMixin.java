@@ -1,4 +1,3 @@
-package 
 package com.bhnjjg.absolutecontrol.mixin;
 
 import com.bhnjjg.absolutecontrol.TerminalData;
